@@ -1,0 +1,310 @@
+/* TournamentOff · Winter Edition / v3.15.0
+   A seasonal skin layered over the original v3.14.7 interface.
+   No layout, registration, team, Supabase or broadcast changes. */
+
+.dc-season-winter,
+.dc-winter-snow { display: none; }
+
+.dc-winter .dc-season-standard { display: none; }
+.dc-winter .dc-season-winter { display: inline; }
+.dc-winter {
+  --bg: #090f16;
+  --panel: #111b24;
+  --panel2: #172531;
+  --edge: #344955;
+  --muted: #a4b8c5;
+  --white: #f0f7fb;
+  --to-ink: #090f16;
+  --to-body: #d3e2e8;
+  --to-muted: #a4b8c5;
+  --to-orbit: rgba(165, 220, 244, .28);
+  --dc-ice: #c1eaff;
+  --dc-frost: #80bad5;
+}
+
+.dc-winter body {
+  background: radial-gradient(ellipse at 75% 4%, #203744 0, transparent 47rem),
+              linear-gradient(170deg, #0b1118, #090e15 65%) !important;
+}
+.dc-winter body::after {
+  background: repeating-linear-gradient(0deg, transparent 0 72px, #c0e8ff06 73px 74px);
+}
+.dc-winter .header {
+  background: rgba(9, 17, 25, .96);
+  border-bottom-color: #3c5262;
+}
+.dc-winter .header-label { color: #d0e6f0; }
+.dc-winter .nav-btn:not(.active):not(:hover) { color: #b7c9d5; }
+.dc-winter .dc-brand-mark {
+  border-color: #b7dffb68;
+  box-shadow: inset 0 0 18px #98dcff16, 0 0 14px #9bddff16;
+}
+.dc-winter .dc-brand-mark::before { border-color: #afd9f04d; }
+.dc-winter .dc-brand-mark img {
+  filter: drop-shadow(0 0 6px #bdeaff40);
+}
+.dc-winter .brand-word small { color: #a7bbc6; }
+
+/* Frozen atmosphere behind the existing emblem. */
+.dc-winter .hero-banner {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 75% 43%, #608aa440 0%, #365a7640 22%, transparent 58%),
+    radial-gradient(ellipse at 88% 100%, #89bbd329 0%, transparent 44%),
+    radial-gradient(ellipse at 18% 82%, #193e4c40, transparent 58%),
+    linear-gradient(112deg, #0a1119 9%, #10202d 61%, #111a23 100%);
+  border-bottom-color: #526f80;
+}
+.dc-winter .hero-banner::before {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 49px, #a2dcf90c 50px),
+    repeating-linear-gradient(90deg, transparent 0 69px, #a2dcf90c 70px);
+  mask-image: linear-gradient(90deg, transparent 24%, #000);
+}
+.dc-winter .hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #b0d7ed66 18%, #d8f6ffbb 76%, transparent);
+  box-shadow: 0 -7px 42px #abdfff40;
+}
+.dc-winter .banner-inner,
+.dc-winter .banner-bottom { z-index: 1; position: relative; }
+.dc-winter .banner-bottom {
+  color: #a4bbc8; border-color: #b9d9ed30;
+}
+.dc-winter .hero-left .eyebrow { color: var(--dc-ice); }
+.dc-winter .hero-left .eyebrow-line {
+  background: var(--dc-ice);
+  box-shadow: 0 0 12px #80c4e65e;
+}
+.dc-winter .hero-left h1 {
+  color: #edf9ff;
+  text-shadow: 0 4px 26px #050b13aa;
+}
+.dc-winter .hero-left h1 em {
+  color: var(--lime);
+  text-shadow: 0 0 28px #b6ff0026;
+}
+.dc-winter .hero-left > p { color: #c2d3df; }
+.dc-winter .hero-serial { color: #b2c7d4; }
+.dc-winter .dc-orbit-system {
+  filter: drop-shadow(0 0 36px #a3d8f52b);
+}
+.dc-winter .dc-orbit-wash {
+  background:
+    radial-gradient(circle, #c1eaff0b 0 17%, #bdefff22 22%, transparent 29%,
+      #9bd4f126 34%, transparent 41%, #91d6f520 47%, transparent 54%,
+      #a7d8f014 60%, transparent 72%),
+    conic-gradient(from 25deg, transparent 0deg, #c9efff20 80deg,
+      transparent 135deg, #8bd1f322 215deg, transparent 295deg);
+}
+.dc-winter .hero-right .hero-ring {
+  box-shadow: inset 0 0 22px #b5e7ff0c, 0 0 25px #a8d7f315;
+}
+.dc-winter .hero-right .ring-a {
+  border-color: #d7f4ff99;
+  background: radial-gradient(circle, #a0dfff06 0 60%, #9ccbe518 87%, #d5f1ff0b 100%);
+}
+.dc-winter .hero-right .ring-b {
+  border-color: #a8d7ef75;
+  background: radial-gradient(circle, transparent 70%, #83b9dc10 90%, #c1eaff13 100%);
+}
+.dc-winter .hero-right .ring-c { border-color: #83b7d35c; }
+.dc-winter .hero-right .ring-d { border-color: #e3f3ff40; }
+.dc-winter .hero-right .hero-ring::before,
+.dc-winter .hero-right .hero-ring::after {
+  background: #dff7ff;
+  box-shadow: 0 0 10px #d1f6ff, 0 0 26px #a5e5ff66;
+}
+.dc-winter .hero-right .ring-c::before { background: var(--lime); box-shadow: 0 0 12px #b6ff0080; }
+.dc-winter .dc-orbit-compass { color: #d3efff88; text-shadow: 0 0 16px #a5ddff55; }
+.dc-winter .dc-orbit-logo {
+  animation-name: dc-winter-logo;
+  filter: saturate(.8) drop-shadow(0 0 24px #b2e0fa40);
+}
+@keyframes dc-winter-logo {
+  0%,100% { transform: translateY(0) scale(1); opacity: .46; }
+  50% { transform: translateY(-7px) scale(1.026); opacity: .60; }
+}
+
+/* Two lightweight snow layers, clipped to the hero only, no event handlers.
+   Tile size equals travel distance to keep the snowfall loop seamless. */
+.dc-winter .dc-winter-snow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #0006 0%, #0009 45%, #000 78%, #000c);
+}
+.dc-winter-snow::before,
+.dc-winter-snow::after {
+  content: "";
+  position: absolute;
+  inset: -360px -90px 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: transform;
+}
+.dc-winter-snow::before {
+  opacity: .48;
+  background-size: 300px 300px;
+  background-image:
+    radial-gradient(circle at 21px 31px, #d2f4ffcf 0 1px, transparent 1.8px),
+    radial-gradient(circle at 74px 172px, #e1f7ffbf 0 1px, transparent 2px),
+    radial-gradient(circle at 159px 64px, #c9ebffc2 0 1.2px, transparent 2px),
+    radial-gradient(circle at 255px 127px, #eafaffbf 0 1px, transparent 1.9px),
+    radial-gradient(circle at 112px 249px, #e8faff8c 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 290px 282px, #cceeffab 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 224px 220px, #d7f1ffad 0 1px, transparent 2px);
+  animation: dc-winter-fall-back 25s linear infinite;
+}
+.dc-winter-snow::after {
+  opacity: .55;
+  background-size: 430px 360px;
+  background-image:
+    radial-gradient(circle at 45px 96px, #f3fbffe0 0 1.7px, transparent 3.2px),
+    radial-gradient(circle at 218px 32px, #eefaffca 0 1.6px, transparent 3px),
+    radial-gradient(circle at 362px 255px, #e3f6ffd4 0 2px, transparent 3.7px),
+    radial-gradient(circle at 128px 290px, #eafbff9e 0 1.5px, transparent 3px),
+    radial-gradient(circle at 277px 162px, #f3fcffbf 0 1.7px, transparent 3px);
+  animation: dc-winter-fall-front 16s linear infinite;
+}
+@keyframes dc-winter-fall-back {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(25px,150px); }
+  100% { transform: translate(0,300px); }
+}
+@keyframes dc-winter-fall-front {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-45px,180px); }
+  100% { transform: translate(0,360px); }
+}
+
+/* Cold metal and icy glass, leaving lime actions, selected states,
+   team colors and success/error indicators untouched. */
+.dc-winter .panel,
+.dc-winter .roster-entry,
+.dc-winter .t-placeholder {
+  background: linear-gradient(142deg, #15222c, #111a23 70%);
+  border-color: #3b515f;
+  box-shadow: 0 12px 30px #03080e55;
+}
+.dc-winter .info-panel,
+.dc-winter .info-quote {
+  background: linear-gradient(145deg, #192e3d, #101c26 76%);
+  border-color: #405969;
+}
+.dc-winter .panel-heading p,
+.dc-winter .section-heading p,
+.dc-winter .info-panel p,
+.dc-winter .field > span { color: #c0d1d9; }
+.dc-winter .field > span small { color: #9fb3be; }
+.dc-winter .field input,
+.dc-winter .field select,
+.dc-winter .field textarea,
+.dc-winter .roster-search,
+.dc-winter .filters input,
+.dc-winter .filters select,
+.dc-winter .hero-filter input {
+  background-color: #0c1620;
+  border-color: #3f5867;
+  color: #f0f8ff;
+}
+.dc-winter .field input::placeholder,
+.dc-winter .field textarea::placeholder,
+.dc-winter .roster-search::placeholder,
+.dc-winter .hero-filter input::placeholder { color: #91a9b5; }
+.dc-winter .field input:focus,
+.dc-winter .field select:focus,
+.dc-winter .field textarea:focus,
+.dc-winter .roster-search:focus,
+.dc-winter .filters input:focus,
+.dc-winter .filters select:focus,
+.dc-winter .hero-filter input:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px #b6ff0030;
+}
+.dc-winter .form-divider,
+.dc-winter .info-rule { background: #405665; }
+.dc-winter .hero-card:not(.selected) { background-color: #172630; border-color: #364d5d; }
+.dc-winter .hero-card:not(.selected):hover { border-color: #a8d8ef; }
+.dc-winter .btn-ghost,
+.dc-winter .btn-outline { background-color: #111f2a; border-color: #526d7d; }
+.dc-winter .btn-ghost:hover,
+.dc-winter .btn-outline:hover { border-color: var(--lime); }
+.dc-winter .dc-view-hero {
+  background: radial-gradient(ellipse at 81% 50%, #6097b53c, transparent 53%),
+              linear-gradient(112deg, #142632, #101a24 62%, #152633);
+  border-top-color: #425f70;
+  border-right-color: #425f70;
+  border-bottom-color: #425f70;
+}
+.dc-winter .dc-section-halo {
+  background: radial-gradient(circle, #b8e3fc09 0 24%, #91d0ee24 32%,
+    transparent 40%, #bce6fa1b 48%, transparent 59%, #a1d6f210 65%, transparent 75%);
+}
+.dc-winter .dc-mini-ring.mini-a { border-color: #d2edff75; }
+.dc-winter .dc-mini-ring.mini-b { border-color: #97c4df5e; }
+.dc-winter .dc-mini-ring.mini-c { border-color: #e0f6ff40; }
+.dc-winter .dc-mini-ring::before { background: #d0f0ff; box-shadow: 0 0 12px #c7efff85; }
+.dc-winter .dc-section-art > img { filter: drop-shadow(0 0 18px #bbdef13d); }
+.dc-winter .footer {
+  border-top-color: #3c5262;
+  background: linear-gradient(100deg, #0c1721, #122331 62%, #0c151e) !important;
+}
+.dc-winter .footer-inner > span { color: #a5b8c5; }
+
+/* Per-visitor preference. Hidden until the script has bound the control. */
+.dc-winter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #536e7c;
+  border-radius: 4px;
+  background: #111c25;
+  color: #e1f2fc;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dc-winter-toggle:hover { border-color: #badff4; }
+.dc-winter-toggle:focus-visible { outline: 2px solid #d5f4ff; outline-offset: 3px; }
+.dc-winter-symbol { font-size: 18px; color: #bddff6; line-height: 1; }
+.dc-winter-switch {
+  width: 30px; height: 17px; border-radius: 12px;
+  background: #293b47; border: 1px solid #617986; position: relative;
+}
+.dc-winter-switch::after {
+  content: ""; position: absolute; width: 11px; height: 11px;
+  top: 2px; left: 2px; border-radius: 50%; background: #a7bcca;
+}
+.dc-winter-toggle[aria-pressed="true"] .dc-winter-switch {
+  background: #7fb7d2; border-color: #bfe9ff;
+}
+.dc-winter-toggle[aria-pressed="true"] .dc-winter-switch::after {
+  left: 15px; background: #fff;
+}
+@media (max-width: 830px) {
+  .dc-winter .hero-banner {
+    background: radial-gradient(ellipse at 90% 42%, #6288a034, transparent 65%),
+                linear-gradient(112deg, #0a121a 15%, #132531);
+  }
+  .dc-winter .dc-winter-snow { opacity: .65; }
+}
+@media (max-width: 570px) {
+  .dc-winter .dc-winter-snow::after { display: none; }
+  .dc-winter .banner-bottom { color: #adc5d3; }
+  .dc-winter-toggle { margin-top: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-winter-snow::before, .dc-winter-snow::after {
+    animation: none; will-change: auto;
+  }
+  .dc-winter .dc-orbit-logo { animation: none !important; opacity: .52; }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="dc-winter">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0A0A0A">
@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="./field-label-align-v3144.css?v=3.14.4">
   <link rel="stylesheet" href="./select-arrow-v3145.css?v=3.14.5">
 
+  <link rel="stylesheet" href="./winter-v315.css?v=3.15.0">
+  <script defer src="./winter-v315.js?v=3.15.0"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -42,9 +44,10 @@
 
   <main>
     <section class="hero-banner" id="pageIntro">
+      <div class="dc-winter-snow" aria-hidden="true"></div>
       <div class="banner-inner container">
         <div class="hero-left">
-          <div class="eyebrow"><span class="eyebrow-line"></span> COMMUNITY TOURNAMENT / 2026</div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> <span class="dc-season-standard">COMMUNITY TOURNAMENT / 2026</span><span class="dc-season-winter">WINTER EDITION / 2026</span></div>
           <h1>ВСТУПАЙ<br>В <em>ИГРУ.</em></h1>
           <p>Твоя регистрация — первый шаг к матчу. Заполни анкету, выбери героев и присоединись к участникам турнира.</p>
           <div class="hero-actions"><button id="heroRegister" class="btn btn-primary">Подать заявку <span>↗</span></button><button id="heroRoster" class="btn btn-ghost">Список игроков <span>→</span></button></div>
@@ -211,7 +214,7 @@
       </section>
     </div>
   </main>
-  <footer class="footer"><div class="container footer-inner"><div class="dc-footer-brand"><img src="./assets/to-emblem.png" alt="" width="38" height="42"><div class="brand-word">DEADLOCK <b>CUP</b><small>COMMUNITY TOURNAMENT</small></div></div><span>НЕОФИЦИАЛЬНЫЙ ТУРНИР · НЕ СВЯЗАН С VALVE</span><span>DESIGNED FOR THE ARENA © 2026</span></div></footer>
+  <footer class="footer"><div class="container footer-inner"><div class="dc-footer-brand"><img src="./assets/to-emblem.png" alt="" width="38" height="42"><div class="brand-word">DEADLOCK <b>CUP</b><small>COMMUNITY TOURNAMENT</small></div></div><span>НЕОФИЦИАЛЬНЫЙ ТУРНИР · НЕ СВЯЗАН С VALVE</span><span>DESIGNED FOR THE ARENA © 2026</span><button class="dc-winter-toggle" id="winterThemeToggle" type="button" aria-pressed="true" hidden><span class="dc-winter-symbol" aria-hidden="true">❄</span><span>Зимняя тема</span><span class="dc-winter-switch" aria-hidden="true"></span></button></div></footer>
   <script>
     // Даже если JavaScript-модуль не загрузится, не оставляем бесконечный спиннер.
     setTimeout(() => {
@@ -226,3 +229,4 @@
   <script defer src="./motion-v314.js?v=3.14"></script>
 </body>
 </html>
+
