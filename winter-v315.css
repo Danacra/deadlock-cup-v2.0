@@ -1,4 +1,4 @@
-/* TournamentOff / Winter Edition v3.15.3 — Ice Identity.
+/* TournamentOff / Winter Edition v3.15.4 — Crystal Emblem.
    Seasonal presentation only; no registration, team or database changes. */
 
 .dc-season-winter,
@@ -16,7 +16,6 @@
   --accent: #b7c8d9;
   --to-neon: #a9def8;
   --to-cream: #e6f4ff;
-  --ice-filter: grayscale(1) sepia(.78) hue-rotate(155deg) saturate(1.5) brightness(1.27);
   --panel: #111b24;
   --panel2: #172531;
   --edge: #344955;
@@ -49,7 +48,7 @@
 }
 .dc-winter .dc-brand-mark::before { border-color: #afd9f04d; }
 .dc-winter .dc-brand-mark img {
-  filter: var(--ice-filter) drop-shadow(0 0 5px #bdeaff33);
+  filter: none;
 }
 .dc-winter .brand-word small { color: #a7bbc6; }
 
@@ -131,7 +130,7 @@
 .dc-winter .dc-orbit-compass { color: #d3efff88; text-shadow: 0 0 16px #a5ddff55; }
 .dc-winter .dc-orbit-logo {
   animation-name: dc-winter-logo;
-  filter: var(--ice-filter) drop-shadow(0 0 16px #b2e0fa35);
+  filter: none;
 }
 @keyframes dc-winter-logo {
   0%,100% { transform: translateY(0) scale(1); opacity: .68; }
@@ -206,7 +205,7 @@
 .dc-winter .dc-mini-ring::before { background: #d0f0ff; box-shadow: 0 0 12px #c7efff85; }
 .dc-winter .dc-section-art > img {
   animation-name: dc-ice-section-logo;
-  filter: var(--ice-filter) drop-shadow(0 0 14px #bbdef12b);
+  filter: none;
 }
 @keyframes dc-ice-section-logo {
   0%, 100% { opacity: .36; }
@@ -252,11 +251,11 @@
 
 /* Ice identity. Preserve the exact TO silhouette, including small logo marks. */
 .dc-winter .brand:hover .dc-brand-mark img {
-  filter: var(--ice-filter) drop-shadow(0 0 9px #bdeaff65);
+  filter: none;
 }
 .dc-winter .t-team-mark img,
 .dc-winter .dc-footer-brand > img {
-  filter: var(--ice-filter) drop-shadow(0 0 5px #bdeaff25);
+  filter: none;
 }
 .dc-winter .brand-word b,
 .dc-winter .section-kicker { color: var(--lime); }
@@ -400,5 +399,81 @@
 @media (prefers-reduced-motion: reduce) {
   .dc-winter .dc-orbit-logo { animation: none !important; opacity: .74; }
   .dc-winter .dc-section-art > img { animation: none !important; opacity: .43; }
+}
+
+
+/* Crystal Emblem / v3.15.4 — original geometry, clean vector edges.
+   The winter preference switches original PNG sources to the vector assets. */
+.dc-winter .brand-mark.dc-brand-mark {
+  width: 56px;
+  height: 56px;
+  flex-basis: 56px;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+.dc-winter .dc-brand-mark::before {
+  content: none;
+  animation: none;
+}
+.dc-winter .dc-brand-mark img {
+  width: 54px;
+  height: 54px;
+  opacity: 1;
+  filter: none;
+}
+.dc-winter .brand:hover .dc-brand-mark img {
+  transform: none;
+  filter: none;
+}
+.dc-winter .header .brand-word {
+  color: #eef7ff;
+}
+.dc-winter .header .brand-word small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+  line-height: 1.25;
+  color: #bfced9;
+}
+.dc-winter .nav-btn.active,
+.dc-winter .nav-btn:hover {
+  color: var(--lime);
+  border-bottom-color: var(--lime);
+}
+.dc-winter .nav-btn.active { text-shadow: none; }
+.dc-winter .dc-orbit-logo {
+  animation: none;
+  transform: none;
+  opacity: .90;
+  filter: none;
+}
+.dc-winter .dc-section-art > img {
+  filter: none;
+  opacity: .46;
+}
+.dc-winter .t-team-mark img,
+.dc-winter .dc-footer-brand > img {
+  object-fit: contain;
+  filter: none;
+  opacity: .85;
+}
+@media (max-width: 570px) {
+  .dc-winter .brand-mark.dc-brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  .dc-winter .dc-brand-mark img {
+    width: 46px;
+    height: 46px;
+  }
+  .dc-winter .header .brand-word small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-winter .dc-orbit-logo { opacity: .90; }
 }
 

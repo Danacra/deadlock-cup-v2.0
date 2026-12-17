@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="825" height="909" viewBox="0 0 825 909">
+  <title>TournamentOff — winter emblem</title>
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0.22" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#f0f8ff"/>
+      <stop offset=".46" stop-color="#bdd7e9"/>
+      <stop offset="1" stop-color="#85b3d2"/>
+    </linearGradient>
+    <linearGradient id="rings" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#e0f1fc"/>
+      <stop offset="1" stop-color="#91b9d1"/>
+    </linearGradient>
+  </defs>
+  <!-- Four interrupted outer and four finer inner orbital arcs. -->
+  <g fill="none" stroke="url(#rings)" stroke-linecap="round">
+    <g stroke-width="8">
+      <path d="M371 137 C218 159 99 291 91 436"/>
+      <path d="M459 137 C612 161 724 290 730 436"/>
+      <path d="M91 500 C109 651 223 765 371 779"/>
+      <path d="M730 500 C707 651 604 763 459 779"/>
+    </g>
+    <g stroke-width="3.5" opacity=".8">
+      <path d="M379 198 C313 207 255 232 219 273"/>
+      <path d="M159 365 C150 399 145 417 146 441"/>
+      <path d="M447 198 C570 215 675 330 678 441"/>
+      <path d="M148 497 C166 627 254 708 380 726"/>
+      <path d="M447 726 C576 709 666 615 678 497"/>
+    </g>
+  </g>
+  <!-- Original compass-point silhouette. Interior holes remain transparent. -->
+  <g fill="url(#silver)" fill-rule="evenodd">
+    <path d="M415 8 C424 82 436 129 460 147 C435 157 423 207 415 271 C406 206 394 159 370 147 C394 128 406 79 415 8 Z
+             M415 119 C413 135 410 142 404 147 C410 151 413 162 415 174 C417 162 420 151 426 147 C420 142 417 135 415 119 Z"/>
+    <path d="M415 647 C424 707 436 751 459 771 C435 781 423 832 415 899 C406 832 394 782 370 771 C394 751 406 707 415 647 Z
+             M415 745 C413 759 410 767 404 771 C410 776 413 786 415 798 C417 785 420 776 426 771 C420 767 417 759 415 745 Z"/>
+    <path d="M15 468 C59 460 92 449 102 428 C112 449 146 460 192 468 C145 476 113 486 102 507 C91 486 59 476 15 468 Z
+             M81 468 C91 466 97 463 102 457 C107 463 113 466 124 468 C113 470 107 473 102 479 C97 473 91 470 81 468 Z"/>
+    <path d="M646 468 C687 460 715 448 725 428 C735 449 768 460 811 468 C767 476 735 486 725 507 C714 486 687 476 646 468 Z
+             M705 468 C714 466 721 463 725 457 C730 463 736 466 747 468 C736 470 730 473 725 479 C721 473 714 470 705 468 Z"/>
+    <!-- Smooth, individually drawn serif letters; no raster texture or filters. -->
+    <path d="M172 282 Q197 287 220 287 H437 Q460 287 472 282 L469 351 L458 355 Q435 315 381 315 H347 V498 Q347 523 355 533 L376 551 H256 Q284 532 285 507 V315 H246 Q204 315 179 366 L169 370 Z"/>
+    <path d="M501 361 C579 361 641 422 641 500 C641 582 579 646 497 646 C438 646 389 613 360 562 H386 C381 548 375 540 368 532 C359 520 356 510 356 499 C356 422 420 361 501 361 Z
+             M497 384 C445 384 405 436 405 500 C405 569 445 625 497 625 C549 625 588 569 588 500 C588 436 549 384 497 384 Z"/>
+    <path d="M498 436 C503 476 510 490 550 498 C510 507 503 521 498 560 C492 521 485 507 445 498 C485 490 492 476 498 436 Z"/>
+  </g>
+</svg>

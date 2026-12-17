@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>TournamentOff — compact winter emblem</title>
+  <!-- Legibility-first small-size version. Fewer details, larger letters. -->
+  <circle cx="32" cy="32" r="26.4" fill="none" stroke="#a9cce2" stroke-width="1.55"/>
+  <g fill="#e1f2ff">
+    <path d="M32 1 L34.5 9.5 L32 14 L29.5 9.5 Z M32 50 L34.5 54.5 L32 63 L29.5 54.5 Z"/>
+    <path d="M1 32 L9.5 29.5 L14 32 L9.5 34.5 Z M50 32 L54.5 29.5 L63 32 L54.5 34.5 Z"/>
+    <path d="M12 17.5 H35 L34.5 24 L32.8 24 Q31.8 20.5 28 20.5 H26.4 V36.4 Q26.4 38.8 29 40.3 H18.2 Q21 38.8 21 36.2 V20.5 H19 Q15.8 20.5 13.8 24 H12 Z"/>
+    <path fill-rule="evenodd" d="M39 23.8 C47 23.8 51.4 30.1 51.4 37.2 C51.4 44.6 46.3 50 38.8 50 C31.4 50 26.6 44.1 26.6 37.2 C26.6 29.9 31.7 23.8 39 23.8 Z
+      M39 26.2 C34.8 26.2 32.5 30.8 32.5 37.2 C32.5 43.5 34.8 47.6 39 47.6 C43.2 47.6 45.5 43.5 45.5 37.2 C45.5 30.8 43.2 26.2 39 26.2 Z"/>
+    <path d="M39 32.9 L40.2 36 L43.5 37.2 L40.2 38.4 L39 41.5 L37.8 38.4 L34.5 37.2 L37.8 36 Z" fill="#a9def8"/>
+  </g>
+</svg>
