@@ -1,14 +1,22 @@
-/* TournamentOff · Winter Edition / v3.15.0
-   A seasonal skin layered over the original v3.14.7 interface.
-   No layout, registration, team, Supabase or broadcast changes. */
+/* TournamentOff / Winter Edition v3.15.3 — Ice Identity.
+   Seasonal presentation only; no registration, team or database changes. */
 
 .dc-season-winter,
-.dc-winter-snow { display: none; }
+.dc-holiday-garland { display: none; }
+
+.dc-winter-snow,
+.dc-holiday-scene,
+.dc-holiday-hero-trees { display: none !important; }
 
 .dc-winter .dc-season-standard { display: none; }
 .dc-winter .dc-season-winter { display: inline; }
 .dc-winter {
   --bg: #090f16;
+  --lime: #a9def8;
+  --accent: #b7c8d9;
+  --to-neon: #a9def8;
+  --to-cream: #e6f4ff;
+  --ice-filter: grayscale(1) sepia(.78) hue-rotate(155deg) saturate(1.5) brightness(1.27);
   --panel: #111b24;
   --panel2: #172531;
   --edge: #344955;
@@ -41,7 +49,7 @@
 }
 .dc-winter .dc-brand-mark::before { border-color: #afd9f04d; }
 .dc-winter .dc-brand-mark img {
-  filter: drop-shadow(0 0 6px #bdeaff40);
+  filter: var(--ice-filter) drop-shadow(0 0 5px #bdeaff33);
 }
 .dc-winter .brand-word small { color: #a7bbc6; }
 
@@ -65,10 +73,10 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 3px;
+  height: 1px;
   pointer-events: none;
   background: linear-gradient(90deg, transparent, #b0d7ed66 18%, #d8f6ffbb 76%, transparent);
-  box-shadow: 0 -7px 42px #abdfff40;
+  box-shadow: 0 -7px 28px #abdfff20;
 }
 .dc-winter .banner-inner,
 .dc-winter .banner-bottom { z-index: 1; position: relative; }
@@ -86,7 +94,7 @@
 }
 .dc-winter .hero-left h1 em {
   color: var(--lime);
-  text-shadow: 0 0 28px #b6ff0026;
+  text-shadow: 0 0 26px #a9def81a;
 }
 .dc-winter .hero-left > p { color: #c2d3df; }
 .dc-winter .hero-serial { color: #b2c7d4; }
@@ -119,74 +127,18 @@
   background: #dff7ff;
   box-shadow: 0 0 10px #d1f6ff, 0 0 26px #a5e5ff66;
 }
-.dc-winter .hero-right .ring-c::before { background: var(--lime); box-shadow: 0 0 12px #b6ff0080; }
+.dc-winter .hero-right .ring-c::before { background: var(--lime); box-shadow: 0 0 12px #a9def866; }
 .dc-winter .dc-orbit-compass { color: #d3efff88; text-shadow: 0 0 16px #a5ddff55; }
 .dc-winter .dc-orbit-logo {
   animation-name: dc-winter-logo;
-  filter: saturate(.8) drop-shadow(0 0 24px #b2e0fa40);
+  filter: var(--ice-filter) drop-shadow(0 0 16px #b2e0fa35);
 }
 @keyframes dc-winter-logo {
-  0%,100% { transform: translateY(0) scale(1); opacity: .46; }
-  50% { transform: translateY(-7px) scale(1.026); opacity: .60; }
+  0%,100% { transform: translateY(0) scale(1); opacity: .68; }
+  50% { transform: translateY(-7px) scale(1.026); opacity: .80; }
 }
 
-/* Two lightweight snow layers, clipped to the hero only, no event handlers.
-   Tile size equals travel distance to keep the snowfall loop seamless. */
-.dc-winter .dc-winter-snow {
-  display: block;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, #0006 0%, #0009 45%, #000 78%, #000c);
-}
-.dc-winter-snow::before,
-.dc-winter-snow::after {
-  content: "";
-  position: absolute;
-  inset: -360px -90px 0;
-  pointer-events: none;
-  background-repeat: repeat;
-  will-change: transform;
-}
-.dc-winter-snow::before {
-  opacity: .48;
-  background-size: 300px 300px;
-  background-image:
-    radial-gradient(circle at 21px 31px, #d2f4ffcf 0 1px, transparent 1.8px),
-    radial-gradient(circle at 74px 172px, #e1f7ffbf 0 1px, transparent 2px),
-    radial-gradient(circle at 159px 64px, #c9ebffc2 0 1.2px, transparent 2px),
-    radial-gradient(circle at 255px 127px, #eafaffbf 0 1px, transparent 1.9px),
-    radial-gradient(circle at 112px 249px, #e8faff8c 0 .9px, transparent 1.8px),
-    radial-gradient(circle at 290px 282px, #cceeffab 0 1.3px, transparent 2.2px),
-    radial-gradient(circle at 224px 220px, #d7f1ffad 0 1px, transparent 2px);
-  animation: dc-winter-fall-back 25s linear infinite;
-}
-.dc-winter-snow::after {
-  opacity: .55;
-  background-size: 430px 360px;
-  background-image:
-    radial-gradient(circle at 45px 96px, #f3fbffe0 0 1.7px, transparent 3.2px),
-    radial-gradient(circle at 218px 32px, #eefaffca 0 1.6px, transparent 3px),
-    radial-gradient(circle at 362px 255px, #e3f6ffd4 0 2px, transparent 3.7px),
-    radial-gradient(circle at 128px 290px, #eafbff9e 0 1.5px, transparent 3px),
-    radial-gradient(circle at 277px 162px, #f3fcffbf 0 1.7px, transparent 3px);
-  animation: dc-winter-fall-front 16s linear infinite;
-}
-@keyframes dc-winter-fall-back {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(25px,150px); }
-  100% { transform: translate(0,300px); }
-}
-@keyframes dc-winter-fall-front {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(-45px,180px); }
-  100% { transform: translate(0,360px); }
-}
-
-/* Cold metal and icy glass, leaving lime actions, selected states,
-   team colors and success/error indicators untouched. */
+/* Cold metal and icy glass; independently assigned team colors and status semantics remain intact. */
 .dc-winter .panel,
 .dc-winter .roster-entry,
 .dc-winter .t-placeholder {
@@ -227,7 +179,7 @@
 .dc-winter .filters select:focus,
 .dc-winter .hero-filter input:focus {
   border-color: var(--lime);
-  box-shadow: 0 0 0 2px #b6ff0030;
+  box-shadow: 0 0 0 2px #a9def830;
 }
 .dc-winter .form-divider,
 .dc-winter .info-rule { background: #405665; }
@@ -252,7 +204,14 @@
 .dc-winter .dc-mini-ring.mini-b { border-color: #97c4df5e; }
 .dc-winter .dc-mini-ring.mini-c { border-color: #e0f6ff40; }
 .dc-winter .dc-mini-ring::before { background: #d0f0ff; box-shadow: 0 0 12px #c7efff85; }
-.dc-winter .dc-section-art > img { filter: drop-shadow(0 0 18px #bbdef13d); }
+.dc-winter .dc-section-art > img {
+  animation-name: dc-ice-section-logo;
+  filter: var(--ice-filter) drop-shadow(0 0 14px #bbdef12b);
+}
+@keyframes dc-ice-section-logo {
+  0%, 100% { opacity: .36; }
+  50% { opacity: .52; }
+}
 .dc-winter .footer {
   border-top-color: #3c5262;
   background: linear-gradient(100deg, #0c1721, #122331 62%, #0c151e) !important;
@@ -290,364 +249,156 @@
 .dc-winter-toggle[aria-pressed="true"] .dc-winter-switch::after {
   left: 15px; background: #fff;
 }
-@media (max-width: 830px) {
-  .dc-winter .hero-banner {
-    background: radial-gradient(ellipse at 90% 42%, #6288a034, transparent 65%),
-                linear-gradient(112deg, #0a121a 15%, #132531);
-  }
-  .dc-winter .dc-winter-snow { opacity: .65; }
-}
-@media (max-width: 570px) {
-  .dc-winter .dc-winter-snow::after { display: none; }
-  .dc-winter .banner-bottom { color: #adc5d3; }
-  .dc-winter-toggle { margin-top: 3px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dc-winter-snow::before, .dc-winter-snow::after {
-    animation: none; will-change: auto;
-  }
-  .dc-winter .dc-orbit-logo { animation: none !important; opacity: .52; }
-}
 
+/* Ice identity. Preserve the exact TO silhouette, including small logo marks. */
+.dc-winter .brand:hover .dc-brand-mark img {
+  filter: var(--ice-filter) drop-shadow(0 0 9px #bdeaff65);
+}
+.dc-winter .t-team-mark img,
+.dc-winter .dc-footer-brand > img {
+  filter: var(--ice-filter) drop-shadow(0 0 5px #bdeaff25);
+}
+.dc-winter .brand-word b,
+.dc-winter .section-kicker { color: var(--lime); }
+.dc-winter .nav-btn:hover { background: #a9def80b; }
+.dc-winter .nav-btn.active { text-shadow: 0 0 12px #a9def826; }
+.dc-winter .btn-primary {
+  background: #a9def8;
+  border-color: #a9def8;
+  color: #0a1620;
+}
+.dc-winter .btn-primary:hover {
+  background: #d3efff;
+  border-color: #d3efff;
+}
+.dc-winter .pulse {
+  box-shadow: 0 0 12px #a9def875;
+}
+.dc-winter .selected-chip {
+  background: #28465a45;
+  border-color: #547a91;
+}
+.dc-winter .hero-card.selected { box-shadow: inset 0 0 0 1px var(--lime); }
+.dc-winter .roster-entry:hover { border-color: #7699af; }
+.dc-winter .metric,
+.dc-winter .player-record {
+  background: #14212c;
+  border-color: #405563;
+}
+.dc-winter .metric span { color: #a9bdca; }
+.dc-winter .mini-btn {
+  background: #203440;
+  border-color: #526e80;
+  color: var(--lime);
+}
+.dc-winter .mini-btn:hover { background: var(--lime); color: #0a1620; }
+.dc-winter .dc-steam-sync { border-color: #547a91; }
+.dc-winter .t-team-player span,
+.dc-winter .t-team-summary,
+.dc-winter .t-reserve-heading > span,
+.dc-winter .t-bracket-round-title span,
+.dc-winter .t-separator { color: var(--lime); }
+.dc-winter .t-team-player {
+  background: #182630;
+}
+.dc-winter .t-admin-team-actions button {
+  background: #1a2a35;
+  border-color: #435d6e;
+  color: #c9dde9;
+}
+.dc-winter .t-admin-team-actions button:hover {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.dc-winter .t-assignment-select {
+  background: #14232e !important;
+  color: var(--lime) !important;
+  border-color: #435d6e !important;
+}
+.dc-winter .t-mini-action {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0a1620;
+}
+.dc-winter .t-team-dropzone:has(.t-player-pill:hover) { border-color: var(--lime); }
+.dc-winter .t-placeholder::before { color: #a9def818; }
 
-/* ─── v3.15.1 / WINTER FESTIVAL ──────────────────────────────────
-   Snow is now a viewport-wide layer; trees and garlands are shared
-   across the registration, roster, teams, bracket and admin views.
-   All scenery is aria-hidden and cannot intercept pointer events. */
-
-.dc-holiday-garland,
-.dc-holiday-scene,
-.dc-holiday-hero-trees { display: none; }
-
-.dc-winter {
-  --holiday-gold: #ffce81;
-  --holiday-ice: #c6e7ff;
-  --holiday-tree: url('./winter-tree.webp?v=3.15.1');
-}
-
-/* Continuous snowfall: outside the banner and outside all routed views. */
-.dc-winter .dc-winter-snow {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  z-index: 11;
-  pointer-events: none;
-  mask-image: none;
-  opacity: .8;
-}
-.dc-winter .dc-winter-snow::before {
-  opacity: .52;
-  animation-duration: 27s;
-}
-.dc-winter .dc-winter-snow::after {
-  opacity: .52;
-  animation-duration: 18s;
-}
-
-/* Warm light against the cold original tournament palette. */
-.dc-winter body {
-  background:
-    radial-gradient(ellipse at 2% 54%, #88632c11 0%, transparent 33rem),
-    radial-gradient(ellipse at 98% 20%, #7d541a13 0%, transparent 33rem),
-    radial-gradient(ellipse at 75% 4%, #203744 0, transparent 47rem),
-    linear-gradient(170deg, #0b1118, #090e15 65%) !important;
-}
-.dc-winter .hero-banner {
-  background:
-    radial-gradient(ellipse at 0% 85%, #9871341d, transparent 36%),
-    radial-gradient(ellipse at 100% 80%, #b17e3020, transparent 34%),
-    radial-gradient(ellipse at 75% 43%, #608aa440 0%, #365a7640 22%, transparent 58%),
-    radial-gradient(ellipse at 88% 100%, #89bbd329 0%, transparent 44%),
-    linear-gradient(112deg, #0a1119 9%, #10202d 61%, #111a23 100%);
-}
-.dc-winter .hero-left .eyebrow {
-  color: #ffdf9a;
-  text-shadow: 0 0 22px #ffc76524;
-}
-.dc-winter .hero-left .eyebrow-line {
-  background: #e7b866;
-  box-shadow: 0 0 12px #ffc66a63;
-}
-.dc-winter .dc-brand-mark {
-  border-color: #e2c18591;
-  box-shadow: inset 0 0 14px #bdeaff12, 0 0 12px #ffcf6d25;
-}
-.dc-winter .dc-brand-mark::before {
-  border-color: #d3b98270;
-}
-
-/* The snow-covered pine artwork has true alpha; one source is reused.
-   Full-size trees are fixed to WIDE screen gutters only. */
-.dc-winter .dc-holiday-scene {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  overflow: hidden;
-  pointer-events: none;
-}
-.dc-holiday-tree {
-  position: absolute;
-  aspect-ratio: 2 / 3;
-  background: var(--holiday-tree) center bottom / contain no-repeat;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, #000 0% 83%, #000b 91%, transparent 100%);
-}
-.dc-holiday-scene .dc-holiday-tree {
-  top: clamp(104px, 20vh, 240px);
-  width: clamp(100px, calc((100vw - 1280px) / 2 + 14px), 350px);
-  max-height: 78dvh;
-  opacity: .82;
-  filter: drop-shadow(0 10px 24px #02070dc0);
-}
-.dc-holiday-scene .dc-holiday-tree-left {
-  left: -21px;
-}
-.dc-holiday-scene .dc-holiday-tree-right {
-  right: -24px;
-  transform: scaleX(-1);
-  top: clamp(128px, 25vh, 280px);
-  opacity: .74;
-}
-/* Art inside the hero makes the festival visible on ordinary laptops
-   and narrow displays without covering the registration text. */
-.dc-winter .dc-holiday-hero-trees {
-  display: block;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.dc-holiday-hero-trees .dc-holiday-tree {
-  bottom: -32px;
-  width: clamp(176px, 19vw, 270px);
-  opacity: .62;
-}
-.dc-holiday-hero-trees .dc-holiday-tree-left {
-  left: -85px;
-  mask-image: linear-gradient(90deg, #000 0 40%, transparent 100%);
-}
-.dc-holiday-hero-trees .dc-holiday-tree-right {
-  right: -48px;
-  transform: scaleX(-1);
-  mask-image: linear-gradient(90deg, #000 35%, transparent 100%);
-}
-@media(min-width: 1480px) {
-  .dc-winter .dc-holiday-hero-trees { display:none; }
-}
-@media(max-width: 1479px) {
-  .dc-winter .dc-holiday-scene { display:none; }
-}
-
-/* All the secondary pages already share a compact header art block. */
-.dc-winter .dc-section-art::after {
-  content: "";
-  position: absolute;
-  width: clamp(110px, 14vw, 166px);
-  aspect-ratio: 2 / 3;
-  right: -20%;
-  bottom: -2%;
-  background: var(--holiday-tree) center bottom / contain no-repeat;
-  opacity: .73;
-  z-index: 1;
-  pointer-events: none;
-  mask-image: linear-gradient(180deg, #000 0 75%, transparent);
-}
-
-/* Real hanging light strings beneath the shared sticky header. */
+/* Understated garland: cool silver wire, ice-white and champagne micro-lights.
+   Static and non-interactive; no snowfall, tree art or snowcaps. */
 .dc-winter .dc-holiday-garland {
   display: flex;
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -28px;
-  height: 33px;
+  bottom: -19px;
+  height: 23px;
   overflow: hidden;
   pointer-events: none;
   z-index: 2;
   justify-content: center;
+  opacity: .82;
 }
 .dc-holiday-swag {
   position: relative;
   flex: 0 0 12.5%;
-  height: 18px;
+  height: 14px;
 }
 .dc-holiday-swag::before {
   content: "";
   position: absolute;
   inset: 0 -1px 0;
-  border-bottom: 2px solid #44604b;
+  border-bottom: 1px solid #6c84948c;
   border-radius: 0 0 50% 50%;
-  box-shadow: 0 1px 1px #01060ae0;
 }
 .dc-holiday-swag i {
   position: absolute;
   z-index: 1;
   left: var(--x);
-  top: var(--drop);
-  width: 7px;
-  height: 10px;
-  border-radius: 30% 30% 50% 50%;
+  top: calc(var(--drop) * .70);
+  width: 4px;
+  height: 6px;
+  border-radius: 35% 35% 50% 50%;
   background: currentColor;
   transform: translateX(-50%);
-  color: #ffd48b;
-  box-shadow: 0 0 5px currentColor, 0 0 16px currentColor;
-  animation: dc-holiday-bulb-glow 5s ease-in-out infinite;
-  animation-delay: calc(var(--delay) + var(--swag-delay));
+  color: #d7efff;
+  box-shadow: 0 0 4px currentColor, 0 0 10px currentColor;
 }
+.dc-holiday-swag i:nth-child(3n + 2) { color: #91c6e7; }
+.dc-holiday-swag i:nth-child(3n + 3) { color: #e7d8b8; }
 .dc-holiday-swag i::before {
-  content:"";
+  content: "";
   position: absolute;
-  background: #233b30;
-  width: 8px;
-  height: 3px;
-  left: 50%;
-  top: -3px;
+  width: 4px;
+  height: 2px;
+  left: 0;
+  top: -1px;
+  background: #536a7b;
   border-radius: 1px;
-  transform: translateX(-50%);
 }
-.dc-holiday-swag i:nth-child(4n + 2) { color: #d8786b; }
-.dc-holiday-swag i:nth-child(4n + 3) { color: #a4d6db; }
-.dc-holiday-swag i:nth-child(4n + 4) { color: #9cce91; }
-.dc-holiday-swag:nth-child(2n) i:nth-child(4n + 2) { color: #a4d6db; }
-.dc-holiday-swag:nth-child(2n) i:nth-child(4n + 3) { color: #d8786b; }
-@keyframes dc-holiday-bulb-glow {
-  0%,100% { opacity: .76; }
-  50% { opacity: 1; }
-}
+.dc-winter-toggle[hidden] { display: none !important; }
 
-/* Warmer details without changing form, team or status semantics. */
-.dc-winter .dc-view-hero {
-  border-top-color: #7d6b49;
-  box-shadow: 0 12px 35px #0005, inset 0 1px 0 #facc7d0f;
-}
-.dc-winter .dc-view-hero .section-kicker { color: #f0d7a4; }
-.dc-winter .footer {
-  box-shadow: inset 0 1px 0 #e7ba6b42;
-}
-
-@media(max-width: 1100px) {
+@media (max-width: 1100px) {
   .dc-holiday-swag { flex-basis: 20%; }
-  .dc-holiday-swag:nth-child(n + 6) { display:none; }
-  .dc-holiday-hero-trees .dc-holiday-tree-left { left:-100px; opacity:.38; }
-  .dc-holiday-hero-trees .dc-holiday-tree-right { right:-46px; opacity:.65; }
+  .dc-holiday-swag:nth-child(n + 6) { display: none; }
 }
-@media(max-width: 700px) {
-  .dc-holiday-swag { flex-basis: 33.333%; height: 15px; }
-  .dc-holiday-swag:nth-child(n + 4) { display:none; }
-  .dc-winter .dc-holiday-garland { bottom:-26px; height:30px; }
-  .dc-holiday-swag i { width:5px; height:8px; top:calc(var(--drop) * .8); }
-  .dc-holiday-swag i::before { width:6px; height:2px; top:-2px; }
-  .dc-holiday-hero-trees .dc-holiday-tree-left { display:none; }
-  .dc-holiday-hero-trees .dc-holiday-tree-right { width:188px; bottom:-20px; right:-52px; opacity:.52; }
-  .dc-winter .dc-section-art::after { width:96px; right:8%; bottom:0; opacity:.54; }
-  .dc-winter .dc-winter-snow { opacity:.63; }
-}
-@media(max-width: 570px) {
-  .dc-winter .dc-winter-snow::before { background-size:240px 300px; opacity:.6; }
-  .dc-winter .dc-winter-snow::after { display:none; }
-}
-@media(prefers-reduced-motion: reduce) {
-  .dc-winter .dc-winter-snow::before,
-  .dc-winter .dc-winter-snow::after,
-  .dc-holiday-swag i { animation:none !important; }
-  .dc-holiday-swag i { opacity:.9; }
-}
-
-
-/* ─── v3.15.2 / FROSTED TYPE ─────────────────────────────────────
-   The tree photo now has only transparent padding around the complete
-   silhouette; all tree bounds stay inside their screen or banner. */
-.dc-winter {
-  --holiday-tree: url('./winter-tree.webp?v=3.15.2');
-  --dc-tree-ratio: 0.5875;
-  --dc-tree-top: clamp(110px, 19vh, 194px);
-}
-.dc-winter .dc-holiday-tree {
-  aspect-ratio: 705 / 1200;
-  background-size: contain;
-  mask-image: none;
-  filter: brightness(.89) saturate(.91) drop-shadow(0 10px 24px #02070d80);
-}
-.dc-winter .dc-holiday-scene .dc-holiday-tree {
-  top: var(--dc-tree-top);
-  bottom: auto;
-  width: min(320px, max(0px, calc((100vw - 1280px) / 2 - 24px)),
-             calc((100vh - var(--dc-tree-top) - 24px) * .5875));
-  width: min(320px, max(0px, calc((100vw - 1280px) / 2 - 24px)),
-             calc((100dvh - var(--dc-tree-top) - 24px) * .5875));
-  height: auto;
-  max-height: none;
-  opacity: .92;
-}
-.dc-winter .dc-holiday-scene .dc-holiday-tree-left { left: 12px; }
-.dc-winter .dc-holiday-scene .dc-holiday-tree-right { right: 12px; transform: scaleX(-1); }
-.dc-winter .dc-holiday-scene .dc-holiday-tree-left,
-.dc-winter .dc-holiday-scene .dc-holiday-tree-right {
-  top: var(--dc-tree-top);
-}
-/* When a viewport has no free side gutters use smaller, complete trees
-   IN the hero; never place them partly off-screen. */
-.dc-winter .dc-holiday-hero-trees .dc-holiday-tree {
-  top: auto;
-  bottom: 17px;
-  height: min(330px, calc(100% - 44px));
-  width: min(192px, 15vw);
-  aspect-ratio: auto;
-  max-height: none;
-  mask-image: none;
-  opacity: .65;
-}
-.dc-winter .dc-holiday-hero-trees .dc-holiday-tree-left {
-  left: 12px;
-  width: min(140px, max(0px, calc((100vw - 1280px) / 2 - 24px)));
-  opacity: .82;
-}
-.dc-winter .dc-holiday-hero-trees .dc-holiday-tree-right {
-  right: 12px;
-  transform: scaleX(-1);
-}
-.dc-winter .dc-section-art::after {
-  right: 3%;
-  top: 50%;
-  bottom: auto;
-  height: min(160px, 56%);
-  width: min(98px, 36%);
-  aspect-ratio: auto;
-  transform: translateY(-50%);
-  mask-image: none;
-  opacity: .8;
-}
-@media (max-width: 1330px) {
-  .dc-winter .dc-holiday-hero-trees .dc-holiday-tree-left { display: none; }
+@media (max-width: 830px) {
+  .dc-winter .hero-banner {
+    background: radial-gradient(ellipse at 90% 42%, #6288a034, transparent 65%),
+                linear-gradient(112deg, #0a121a 15%, #132531);
+  }
 }
 @media (max-width: 700px) {
-  .dc-winter .dc-holiday-hero-trees .dc-holiday-tree-right {
-    width: clamp(76px, 23vw, 125px);
-    height: min(200px, calc(100% - 38px));
-    right: 12px;
-    bottom: 16px;
-    opacity: .53;
-  }
-  .dc-winter .dc-section-art::after { right: 9%; width: 76px; height: 55%; }
+  .dc-holiday-swag { flex-basis: 33.333%; height: 12px; }
+  .dc-holiday-swag:nth-child(n + 4) { display: none; }
+  .dc-winter .dc-holiday-garland { bottom: -16px; height: 19px; }
+  .dc-holiday-swag i { width: 3px; height: 5px; top: calc(var(--drop) * .58); }
 }
-@media (max-height: 340px) {
-  .dc-winter .dc-holiday-scene { display: none; }
+@media (max-width: 570px) {
+  .dc-winter .banner-bottom { color: #adc5d3; }
+  .dc-winter-toggle { margin-top: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-winter .dc-orbit-logo { animation: none !important; opacity: .74; }
+  .dc-winter .dc-section-art > img { animation: none !important; opacity: .43; }
 }
 
-/* The snow caps are a transparent canvas following every glyph's
-   upper edges, not a second copy of the text or a filter. */
-.dc-winter .hero-left h1,
-.dc-winter .section-heading h2 {
-  position: relative;
-  overflow: visible;
-}
-.dc-snowcap-canvas {
-  position: absolute;
-  display: none;
-  pointer-events: none;
-  z-index: 3;
-  user-select: none;
-}
-.dc-winter .dc-snowcap-canvas { display: block; }
