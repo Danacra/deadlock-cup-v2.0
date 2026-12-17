@@ -1,4 +1,4 @@
-/* TournamentOff / Winter Edition v3.15.4 — Crystal Emblem.
+/* TournamentOff / Winter Edition v3.15.5 — Winter Polish.
    Seasonal presentation only; no registration, team or database changes. */
 
 .dc-season-winter,
@@ -477,3 +477,90 @@
   .dc-winter .dc-orbit-logo { opacity: .90; }
 }
 
+
+/* Winter Polish / v3.15.5
+   Explicitly replace base green gradients, not only background-color.
+   Portrait artwork and semantic status/team colors remain unchanged. */
+.dc-winter .hero-card,
+.dc-winter .hero-card:not(.selected) {
+  background: linear-gradient(145deg, #1d3344, #111e29);
+  border-color: #3e586c;
+}
+.dc-winter .hero-card img {
+  background: radial-gradient(ellipse at 50% 25%, #365568 0%, #233d50 43%, #142430 85%);
+}
+.dc-winter .hero-card .image-fallback {
+  background: radial-gradient(ellipse at 50% 25%, #3b5f75, #203748 65%, #142430);
+  color: #b6dff7;
+}
+.dc-winter .hero-card:hover,
+.dc-winter .hero-card:not(.selected):hover {
+  border-color: #9dcce7;
+}
+.dc-winter .hero-card.selected {
+  background: linear-gradient(145deg, #29495e, #182f3f);
+  border-color: var(--lime);
+  box-shadow: inset 0 0 0 1px var(--lime);
+}
+.dc-winter .hero-card .hero-name { color: #e7f2fa; }
+.dc-winter .hero-card.selected::after,
+.dc-winter .hero-card .hero-check { color: #0a1620; }
+.dc-winter .hero-load-status,
+.dc-winter .empty-mini,
+.dc-winter .roster-foot {
+  color: #9eb4c3;
+}
+.dc-winter .roster-foot { border-top-color: #3c5262; }
+.dc-winter .dc-steam-consent {
+  background: linear-gradient(115deg, #192e3d, #142632);
+  border-color: #496779;
+  color: #c9dce8;
+}
+.dc-winter .dc-steam-consent input { accent-color: var(--lime); }
+.dc-winter .privacy-note {
+  background: #29425244;
+  color: #b5cbd9;
+  border-left-color: var(--lime);
+}
+.dc-winter .privacy-note strong { color: #dfedf8; }
+.dc-winter .dc-egg-trail {
+  background: radial-gradient(ellipse at 83% 50%, #a9def80b 0, transparent 62%);
+}
+.dc-winter .dc-egg-trail::before {
+  background: linear-gradient(90deg, transparent, #a9def82e 36%, #a9def81a 63%, transparent);
+}
+.dc-winter .dc-egg-trail--team-bottom,
+.dc-winter .dc-egg-trail--footer { border-top-color: #a9def826; }
+.dc-winter .dc-egg-piece {
+  --egg-neon: #a9def8;
+  filter: drop-shadow(0 3px 6px #000a) drop-shadow(0 0 8px #a9def822);
+}
+.dc-winter .dc-egg-dialog {
+  background: linear-gradient(160deg, #172c3a, #101c26);
+  color: #edf7ff;
+  border-color: #587d94;
+  border-top-color: var(--lime);
+  box-shadow: 0 24px 80px #000d, 0 0 45px #a9def810;
+}
+.dc-winter .dc-egg-close {
+  border-color: #526e81;
+  background: #182b39;
+}
+.dc-winter .dc-egg-eyebrow,
+.dc-winter .dc-egg-progress { color: var(--lime); }
+.dc-winter .dc-egg-art-stage::before {
+  border-color: #a9def839;
+  box-shadow: 0 0 0 26px #a9def808, 0 0 0 54px #a9def804;
+}
+.dc-winter .dc-egg-description { color: #c0d3de; }
+.dc-winter .dc-egg-progress { border-top-color: #486375; }
+.dc-winter .dc-egg-footer { color: #98afbd; }
+
+.dc-winter .dc-egg-piece:hover,
+.dc-winter .dc-egg-piece:focus-visible {
+  filter: drop-shadow(0 4px 12px #000) drop-shadow(0 0 14px #a9def860);
+}
+.dc-winter .dc-egg-close:hover,
+.dc-winter .dc-egg-close:focus-visible {
+  outline-color: var(--lime);
+}
