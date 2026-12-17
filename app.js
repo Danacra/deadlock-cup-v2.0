@@ -1,7 +1,9 @@
 import { db, configured, initializeDatabase, demo, loadHeroes, FALLBACK_HEROES, escapeHTML as esc, heroImageSources } from './db.js';
 import { createTournamentController } from './tournament.js';
+import { createHubController } from './tournament-hub-v316.js?v=3.16.0';
 const $ = (id) => document.getElementById(id);
 const state = { view: 'register', heroes: [], selected: [], roster: [], registrations: [], broadcast: null, isAdmin: false, adminStatus: 'all' };
+const hub = createHubController({configured, getDb:()=>db, isAdmin:()=>state.isAdmin});
 const tournament = createTournamentController({isAdmin:()=>state.isAdmin,getRegistrations:()=>state.registrations,onTeamsChanged:()=>renderAdmin()});
 const message = (id, text, type = 'ok') => { const el = $(id); el.textContent = text; el.className = `message ${type}`; };
 const errorText = (err) => {
@@ -10,12 +12,13 @@ const errorText = (err) => {
   return err?.message || 'Неизвестная ошибка. Повторите попытку.';
 };
 function setView(view, updateHash = true) {
-  if (!['register', 'roster', 'teams', 'bracket', 'admin'].includes(view)) view = 'register';
+  if (!['register', 'hub', 'roster', 'teams', 'bracket', 'admin'].includes(view)) view = 'register';
   state.view = view;
   document.querySelectorAll('.view').forEach(el => el.hidden = el.id !== `view-${view}`);
   document.querySelectorAll('.nav-btn').forEach(el => el.classList.toggle('active', el.dataset.view === view));
   $('pageIntro').hidden = view !== 'register';
   if (updateHash) history.replaceState(null, '', `#${view}`);
+  if (view === 'hub') void hub.loadPublic();
   if (view === 'roster') renderRoster();
   if (view === 'teams' || view === 'bracket') tournament.loadPublic();
   if (view === 'admin') refreshAdmin();
@@ -168,9 +171,9 @@ async function verifyAdmin() {
   if (!configured) { state.isAdmin = true; $('adminLogin').hidden = true; $('adminDashboard').hidden = false; await refreshAdmin(); return; }
   try {
     const { data: {session} } = await db.auth.getSession();
-    if (!session) { state.isAdmin = false; $('adminLogin').hidden = false; $('adminDashboard').hidden = true; return; }
+    if (!session) { state.isAdmin = false; hub.clearAdmin(); $('adminLogin').hidden = false; $('adminDashboard').hidden = true; return; }
     const {data, error} = await db.rpc('is_admin');
-    if (error || data !== true) { state.isAdmin = false; $('adminLogin').hidden = false; $('adminDashboard').hidden = true; await db.auth.signOut(); return; }
+    if (error || data !== true) { state.isAdmin = false; hub.clearAdmin(); $('adminLogin').hidden = false; $('adminDashboard').hidden = true; await db.auth.signOut(); return; }
     state.isAdmin = true; $('adminLogin').hidden = true; $('adminDashboard').hidden = false;
     await refreshAdmin();
   } catch (err) { message('loginMessage', errorText(err), 'error'); }
@@ -187,11 +190,11 @@ async function signIn(event) {
 }
 async function logout() {
   if (configured) await db.auth.signOut();
-  state.isAdmin = false; state.registrations = [];
+  state.isAdmin = false; state.registrations = []; hub.clearAdmin();
   $('adminLogin').hidden = false; $('adminDashboard').hidden = true;
   message('loginMessage', 'Вы вышли из панели управления.');
 }
-async function refreshAdmin() { if (state.isAdmin) { await Promise.all([fetchRegistrations(), fetchBroadcast()]); await tournament.loadAdmin(); } }
+async function refreshAdmin() { if (state.isAdmin) { void hub.loadAdmin(); await Promise.all([fetchRegistrations(), fetchBroadcast()]); await tournament.loadAdmin(); } }
 async function fetchRegistrations() {
   try {
     if (configured) {
@@ -356,6 +359,7 @@ async function init() {
   enableImageFallbacks();
   $('demoBanner').hidden = configured;
   tournament.init();
+  hub.init();
   document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));
   $('heroRegister').addEventListener('click', () => { setView('register'); $('registerForm').scrollIntoView({behavior:'smooth'}); });
   $('heroRoster').addEventListener('click', () => setView('roster'));
@@ -423,6 +427,8 @@ async function init() {
     console.error('Supabase initialization failed', err);
     return;
   }
+  void hub.loadPublic();
+  setInterval(() => void hub.loadPublic(), 30000);
   try { await fetchRoster(); } catch (e) {
     $('rosterGrid').textContent = `Ошибка подключения: ${errorText(e)}`;
     message('registerMessage', `Ошибка соединения с базой: ${errorText(e)}`, 'error');
@@ -434,8 +440,9 @@ async function init() {
   // Вкладка организатора обновляет частные данные раз в 15 сек, если она открыта.
   setInterval(async () => { if (state.isAdmin && state.view === 'admin') await fetchRegistrations(); }, 15000);
   if (configured) db.auth.onAuthStateChange((_event, session) => {
-    if (!session && state.isAdmin) { state.isAdmin = false; state.registrations = [];
+    if (!session && state.isAdmin) { state.isAdmin = false; state.registrations = []; hub.clearAdmin();
       $('adminLogin').hidden = false; $('adminDashboard').hidden = true; }
   });
 }
 init().catch(e => console.error('Ошибка загрузки', e));
+

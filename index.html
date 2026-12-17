@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./select-arrow-v3145.css?v=3.14.5">
 
   <link rel="stylesheet" href="./winter-v315.css?v=3.15.5">
+  <link rel="stylesheet" href="./tournament-hub-v316.css?v=3.16.0">
   <script defer src="./winter-v315.js?v=3.15.4"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
     <a class="brand" href="./index.html" aria-label="Deadlock Cup — главная"><span class="brand-mark dc-brand-mark"><img src="./assets/to-emblem.png" alt="" width="44" height="48"></span><span class="brand-word">DEADLOCK <b>CUP</b><small>TOURNAMENT SYSTEM</small></span></a>
     <nav class="nav" aria-label="Разделы сайта">
       <button class="nav-btn active" data-view="register">Регистрация</button>
+      <button class="nav-btn" data-view="hub">Турнир</button>
       <button class="nav-btn" data-view="roster">Участники <span id="navCount">0</span></button>
       <button class="nav-btn" data-view="teams">Команды</button>
       <button class="nav-btn" data-view="bracket">Сетка</button>
@@ -81,6 +83,12 @@
 
     <div class="container content">
       <section id="view-register" class="view">
+        <section class="panel hub-teaser" aria-label="Ближайший турнир">
+          <div class="hub-teaser-event"><span class="hub-meta">БЛИЖАЙШИЙ ТУРНИР</span><h3 id="hubTeaserTitle">Deadlock Cup</h3><div id="hubTeaserDate" class="hub-date">9 января 2027 г.</div><div id="hubTeaserTime" class="hub-meta">Время уточняется</div></div>
+          <div class="hub-teaser-clock"><span id="hubTeaserLabel" class="hub-meta">ДО ДАТЫ ТУРНИРА</span><div id="hubTeaserCountdown" class="hub-countdown hub-countdown-small"><span>—</span></div></div>
+          <button type="button" class="btn btn-outline" data-view="hub">Расписание турнира</button>
+        </section>
+
         <div class="section-kicker">01 / УЧАСТИЕ</div>
         <div class="section-heading"><div><h2>РЕГИСТРАЦИЯ<span class="dot">.</span></h2><p>Заполни форму. Публично отображается никнейм и назначенная организатором команда.</p></div><span class="section-numeral">01—03</span></div>
         <div class="reg-mode-tabs" role="group" aria-label="Тип регистрации">
@@ -135,6 +143,26 @@
         </section>
       </section>
 
+
+      <section id="view-hub" class="view dc-decorated-view" hidden>
+        <div class="dc-view-hero hub-view-hero">
+          <div class="dc-section-art" aria-hidden="true"><div class="dc-section-halo"></div><i class="dc-mini-ring mini-a"></i><i class="dc-mini-ring mini-b"></i><i class="dc-mini-ring mini-c"></i><img src="./assets/to-emblem.png" alt=""></div>
+          <div class="section-kicker">TOURNAMENT HUB</div>
+          <div class="section-heading"><div><h2>ТУРНИР<span class="dot">.</span></h2><p>Дата начала, этапы и актуальное расписание матчей.</p></div></div>
+        </div>
+        <div class="hub-overview panel">
+          <div class="hub-event"><span class="hub-meta">БЛИЖАЙШИЙ ТУРНИР</span><h3 id="hubTitle">Deadlock Cup</h3><div id="hubFullDate" class="hub-date">9 января 2027 г.</div><div id="hubFullTime" class="hub-meta">Время уточняется · Варшава</div><span class="hub-stage-badge" id="hubStageBadge">Регистрация</span></div>
+          <div class="hub-countdown-wrap"><span id="hubCountLabel" class="hub-meta">ДО ДАТЫ ТУРНИРА</span><div id="hubFullCountdown" class="hub-countdown" aria-live="off"><span>—</span></div><p id="hubCountNote" class="hub-meta">Часовой пояс: Europe/Warsaw</p></div>
+        </div>
+        <section class="panel hub-section">
+          <h3>ЭТАПЫ ТУРНИРА</h3><ol id="hubStages" class="hub-stages" aria-label="Этапы турнира"></ol>
+        </section>
+        <section class="panel hub-section">
+          <div class="hub-section-head"><div><h3>РАСПИСАНИЕ МАТЧЕЙ</h3><p class="hub-meta">Дата и время указаны по Варшаве.</p></div><button id="hubRefresh" class="btn btn-outline" type="button">Обновить</button></div>
+          <div id="hubSchedule" class="hub-schedule" aria-live="polite"><p class="hub-empty">Расписание пока не опубликовано.</p></div>
+          <p id="hubPublicMessage" class="hub-meta hub-feedback" role="status"></p>
+        </section>
+      </section>
       <section id="view-roster" class="view dc-decorated-view" hidden>
         <div class="dc-view-hero dc-view-hero-roster">
         <!-- Decorative orbital system: no interactive elements -->
@@ -179,6 +207,32 @@
         <div id="adminDashboard" hidden>
           <div class="admin-toolbar"><div><span class="text-muted">CONTROL CENTER / PRIVATE</span><h3>УПРАВЛЕНИЕ СИСТЕМОЙ</h3></div><div class="toolbar-actions"><button class="btn btn-outline" id="exportJson">Экспорт JSON ↓</button><button class="btn btn-outline" id="exportCsv">Экспорт CSV ↓</button><button class="btn btn-outline" id="logout">Выйти ↗</button></div></div>
           <div class="admin-metrics"><div class="metric"><span>ВСЕ ЗАЯВКИ</span><strong id="metricAll">0</strong></div><div class="metric"><span>ОЖИДАЮТ</span><strong id="metricPending">0</strong></div><div class="metric"><span>ПРИНЯТЫ</span><strong id="metricApproved">0</strong></div><div class="metric"><span>ОТКЛОНЕНЫ</span><strong id="metricRejected">0</strong></div></div>
+
+          <section class="panel hub-admin" id="hubAdminPanel">
+            <div class="hub-section-head"><div><h3>TOURNAMENT HUB</h3><p class="hub-meta">Настрой дату, текущий этап и расписание, видимые всем участникам.</p></div><button type="button" id="hubAdminReload" class="btn btn-outline">Загрузить актуальные данные</button></div>
+            <form id="hubAdminForm">
+              <fieldset id="hubAdminFields" disabled>
+                <div class="hub-admin-grid">
+                  <label class="field"><span>Название турнира</span><input id="hubAdminTitle" required maxlength="100" value="Deadlock Cup"></label>
+                  <label class="field"><span>Дата начала</span><input id="hubAdminDate" type="date" required value="2027-01-09"></label>
+                  <label class="field"><span>Время начала (Варшава, необязательно)</span><input id="hubAdminTime" type="time"></label>
+                  <label class="field"><span>Текущий этап</span><select id="hubAdminStage"><option value="registration">Регистрация</option><option value="teams">Формирование команд</option><option value="matches">Основные матчи</option><option value="final">Финал</option><option value="finished">Завершён</option></select></label>
+                </div>
+                <div class="hub-section-head hub-admin-subhead"><div><h4>РАСПИСАНИЕ МАТЧЕЙ</h4><p class="hub-meta">Добавляй пары, время и статус. Можно оставить время или команды неизвестными.</p></div><button id="hubAddMatch" type="button" class="btn btn-outline">+ Матч</button></div>
+                <div id="hubAdminMatches" class="hub-admin-matches"></div>
+                <button class="btn btn-primary" type="submit" id="hubAdminSave">Опубликовать расписание</button>
+              </fieldset>
+              <p id="hubAdminMessage" role="status" class="hub-feedback" aria-live="polite"></p>
+            </form>
+            <form id="hubStudioForm" class="hub-studio-form">
+              <fieldset id="hubStudioFields" disabled>
+                <div><h4>СТУДИЯ ТРАНСЛЯЦИЙ</h4><p class="hub-meta">Ссылка видна только организаторам. Укажи HTTPS-адрес отдельной TournamentOff Broadcast Studio, без паролей и токенов.</p></div>
+                <label class="field"><span>URL студии</span><input id="hubStudioUrl" type="url" maxlength="600" placeholder="https://..."></label>
+                <div class="hub-studio-actions"><button type="submit" id="hubStudioSave" class="btn btn-primary">Сохранить ссылку</button><a id="hubStudioLink" class="btn btn-outline" hidden target="_blank" rel="noopener noreferrer">Открыть Broadcast Studio</a><button type="button" id="hubInternalBroadcast" class="btn btn-outline">Встроенная панель OBS</button></div>
+              </fieldset>
+              <p id="hubStudioMessage" class="hub-feedback" role="status"></p>
+            </form>
+          </section>
           <section class="team-applications panel" id="teamApplicationsPanel">
             <div class="team-applications-heading"><div><span class="section-kicker">TEAM APPLICATIONS / PRIVATE</span><h3>ЗАЯВКИ КОМАНД</h3><p>Проверяй состав и контакт капитана до публикации. После принятия команда появится на сайте.</p></div><button type="button" class="btn btn-outline" id="refreshTeamApplications">ОБНОВИТЬ ↻</button></div>
             <div class="message" id="teamApplicationMessage" role="status" aria-live="polite"></div>
@@ -209,7 +263,7 @@
             <div id="tournamentMigrationNotice" class="message error" hidden></div>
           </section>
           <div class="panel admin-list-panel"><div class="admin-list-header"><div><h3>АНКЕТЫ УЧАСТНИКОВ</h3><p>Личные анкеты и анкеты из принятых команд · доступны только администраторам</p></div><div class="filters"><select id="adminStatusFilter"><option value="all">Все статусы</option><option value="pending">Ожидают</option><option value="approved">Приняты</option><option value="rejected">Отклонены</option></select><input id="adminSearch" type="search" placeholder="Поиск ника / Discord..."></div></div><div id="adminSyncMessage" class="message" role="status" aria-live="polite"></div><div id="adminRows" class="admin-rows"></div></div>
-          <div class="section-kicker section-gap">OBS / BROADCAST</div><div class="section-heading compact"><div><h2>ТРАНСЛЯЦИЯ<span class="dot">.</span></h2><p>Меняй счёт и ники в панели — оверлей обновится в OBS автоматически.</p></div></div>
+          <div id="hubBroadcastTarget" class="section-kicker section-gap">OBS / BROADCAST</div><div class="section-heading compact"><div><h2>ТРАНСЛЯЦИЯ<span class="dot">.</span></h2><p>Меняй счёт и ники в панели — оверлей обновится в OBS автоматически.</p></div></div>
           <div class="broadcast-layout">
             <form class="panel broadcast-panel" id="broadcastForm"><div class="panel-heading"><div class="step">●</div><div><h3>ТАБЛО МАТЧА</h3><p>Публикуются только ники и счёт, без личных анкет</p></div></div>
               <label class="field"><span>Раунд / этап</span><input id="roundLabel" maxlength="80" placeholder="ПОЛУФИНАЛ · BO3"></label>
@@ -233,11 +287,12 @@
       }
     }, 8000);
   </script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=3.16.0"></script>
   <script defer src="./easter-eggs.js?v=3.13"></script>
   <script defer src="./motion-v314.js?v=3.14"></script>
 </body>
 </html>
+
 
 
 
