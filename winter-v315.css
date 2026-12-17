@@ -554,3 +554,100 @@
   .dc-holiday-swag i { animation:none !important; }
   .dc-holiday-swag i { opacity:.9; }
 }
+
+
+/* ─── v3.15.2 / FROSTED TYPE ─────────────────────────────────────
+   The tree photo now has only transparent padding around the complete
+   silhouette; all tree bounds stay inside their screen or banner. */
+.dc-winter {
+  --holiday-tree: url('./winter-tree.webp?v=3.15.2');
+  --dc-tree-ratio: 0.5875;
+  --dc-tree-top: clamp(110px, 19vh, 194px);
+}
+.dc-winter .dc-holiday-tree {
+  aspect-ratio: 705 / 1200;
+  background-size: contain;
+  mask-image: none;
+  filter: brightness(.89) saturate(.91) drop-shadow(0 10px 24px #02070d80);
+}
+.dc-winter .dc-holiday-scene .dc-holiday-tree {
+  top: var(--dc-tree-top);
+  bottom: auto;
+  width: min(320px, max(0px, calc((100vw - 1280px) / 2 - 24px)),
+             calc((100vh - var(--dc-tree-top) - 24px) * .5875));
+  width: min(320px, max(0px, calc((100vw - 1280px) / 2 - 24px)),
+             calc((100dvh - var(--dc-tree-top) - 24px) * .5875));
+  height: auto;
+  max-height: none;
+  opacity: .92;
+}
+.dc-winter .dc-holiday-scene .dc-holiday-tree-left { left: 12px; }
+.dc-winter .dc-holiday-scene .dc-holiday-tree-right { right: 12px; transform: scaleX(-1); }
+.dc-winter .dc-holiday-scene .dc-holiday-tree-left,
+.dc-winter .dc-holiday-scene .dc-holiday-tree-right {
+  top: var(--dc-tree-top);
+}
+/* When a viewport has no free side gutters use smaller, complete trees
+   IN the hero; never place them partly off-screen. */
+.dc-winter .dc-holiday-hero-trees .dc-holiday-tree {
+  top: auto;
+  bottom: 17px;
+  height: min(330px, calc(100% - 44px));
+  width: min(192px, 15vw);
+  aspect-ratio: auto;
+  max-height: none;
+  mask-image: none;
+  opacity: .65;
+}
+.dc-winter .dc-holiday-hero-trees .dc-holiday-tree-left {
+  left: 12px;
+  width: min(140px, max(0px, calc((100vw - 1280px) / 2 - 24px)));
+  opacity: .82;
+}
+.dc-winter .dc-holiday-hero-trees .dc-holiday-tree-right {
+  right: 12px;
+  transform: scaleX(-1);
+}
+.dc-winter .dc-section-art::after {
+  right: 3%;
+  top: 50%;
+  bottom: auto;
+  height: min(160px, 56%);
+  width: min(98px, 36%);
+  aspect-ratio: auto;
+  transform: translateY(-50%);
+  mask-image: none;
+  opacity: .8;
+}
+@media (max-width: 1330px) {
+  .dc-winter .dc-holiday-hero-trees .dc-holiday-tree-left { display: none; }
+}
+@media (max-width: 700px) {
+  .dc-winter .dc-holiday-hero-trees .dc-holiday-tree-right {
+    width: clamp(76px, 23vw, 125px);
+    height: min(200px, calc(100% - 38px));
+    right: 12px;
+    bottom: 16px;
+    opacity: .53;
+  }
+  .dc-winter .dc-section-art::after { right: 9%; width: 76px; height: 55%; }
+}
+@media (max-height: 340px) {
+  .dc-winter .dc-holiday-scene { display: none; }
+}
+
+/* The snow caps are a transparent canvas following every glyph's
+   upper edges, not a second copy of the text or a filter. */
+.dc-winter .hero-left h1,
+.dc-winter .section-heading h2 {
+  position: relative;
+  overflow: visible;
+}
+.dc-snowcap-canvas {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 3;
+  user-select: none;
+}
+.dc-winter .dc-snowcap-canvas { display: block; }
